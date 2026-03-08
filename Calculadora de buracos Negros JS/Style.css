@@ -1,0 +1,248 @@
+*,
+*::before,
+*::after{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+:root{
+--bg1:#050510;
+--bg2:#0b0b1f;
+--roxo:#8a2eff;
+--roxo2:#5f1bff;
+}
+
+body{
+
+min-height:100vh;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-family:'Orbitron',sans-serif;
+color:white;
+text-align:center;
+
+background:
+radial-gradient(circle at 30% 20%, #1a0033 0%, transparent 40%),
+radial-gradient(circle at 70% 80%, #120024 0%, transparent 40%),
+linear-gradient(180deg,var(--bg2),var(--bg1));
+
+overflow:hidden;
+
+}
+
+/* estrelas */
+
+body::before{
+
+content:"";
+position:fixed;
+inset:0;
+
+background-image:
+radial-gradient(white 1px, transparent 1px),
+radial-gradient(white 1px, transparent 1px);
+
+background-size:60px 60px,120px 120px;
+background-position:0 0,30px 30px;
+
+opacity:.15;
+
+animation:stars 120s linear infinite;
+
+}
+
+@keyframes stars{
+
+from{transform:translateY(0);}
+to{transform:translateY(-1000px);}
+
+}
+
+/* esfera */
+
+.esfera{
+
+width:min(520px,90%);
+height:520px;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+
+gap:12px;
+
+padding:35px;
+
+border-radius:50%;
+
+background:
+radial-gradient(circle at center,
+#000 0%,
+#000 55%,
+#020205 70%,
+#050510 90%);
+
+border:3px solid var(--roxo);
+
+box-shadow:
+0 0 25px var(--roxo),
+0 0 80px var(--roxo2),
+inset 0 0 120px black;
+
+position:relative;
+
+overflow:hidden;
+
+transition:transform .4s;
+
+}
+
+.esfera:hover{
+
+transform:scale(1.05);
+
+}
+
+/* disco girando */
+
+.esfera::before{
+
+content:"";
+position:absolute;
+
+width:170%;
+height:170%;
+
+border-radius:50%;
+
+background:conic-gradient(
+transparent,
+#8a2eff,
+#5f1bff,
+transparent,
+#8a2eff,
+transparent
+);
+
+filter:blur(22px);
+
+animation:spin 4s linear infinite;
+
+z-index:-1;
+
+}
+
+/* aura */
+
+.esfera::after{
+
+content:"";
+position:absolute;
+inset:-40px;
+
+border-radius:50%;
+
+background:
+radial-gradient(
+circle,
+transparent 40%,
+rgba(138,46,255,.3) 65%,
+transparent 80%
+);
+
+filter:blur(18px);
+
+animation:pulse 5s ease-in-out infinite;
+
+z-index:-1;
+
+}
+
+@keyframes spin{
+
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+
+}
+
+@keyframes pulse{
+
+0%,100%{opacity:.4;transform:scale(1);}
+50%{opacity:.8;transform:scale(1.1);}
+
+}
+
+/* texto */
+
+h1{
+
+font-size:22px;
+
+}
+
+h2{
+
+font-size:14px;
+opacity:.8;
+
+}
+
+/* input */
+
+input{
+
+width:80%;
+
+padding:8px;
+
+border-radius:8px;
+
+border:none;
+
+background:rgba(255,255,255,0.08);
+
+color:white;
+
+text-align:center;
+
+outline:none;
+
+}
+
+/* botão */
+
+button{
+
+padding:8px 18px;
+
+border:none;
+
+border-radius:8px;
+
+background:linear-gradient(45deg,#6d2bff,#9a6bff);
+
+color:white;
+
+cursor:pointer;
+
+transition:.2s;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+}
+
+#resultado{
+
+font-size:13px;
+max-width:90%;
+
+}
